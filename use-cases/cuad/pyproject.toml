@@ -1,0 +1,16 @@
+[project]
+name = "cuad-use-case"
+version = "0.1.0"
+description = "CUAD evidence-extraction data preparation and evaluation for Snowflake training templates"
+requires-python = ">=3.11,<3.14"
+dependencies = ["snowflake-connector-python>=3.16,<5"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

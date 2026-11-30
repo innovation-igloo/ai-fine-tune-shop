@@ -1,0 +1,29 @@
+[project]
+name = "fine-tune-shop-custom-training"
+version = "0.1.0"
+description = "Custom Training: our own QLoRA training code on a Snowflake GPU pool via ML Jobs"
+requires-python = ">=3.11,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+snowflake = [
+    "numba>=0.60",
+    "snowflake-ml-python==1.26.0",
+    "snowflake-snowpark-python==1.41.0",
+]
+notebook = [
+    "ipykernel==6.30.1",
+    "torch==2.15.0",
+    "transformers==4.57.1",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

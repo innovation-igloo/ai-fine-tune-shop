@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tone classes are also built at runtime (tone-${step.tone}), so always generate them. */
+@source inline("tone-cortex tone-custom tone-shared tone-neutral");
+
+/* Snowflake theme. Snowflake Blue = Cortex Training, violet = Custom Training, orange = shared.
+   Light follows the Snowflake Streamlit theme; dark uses Snowflake's deep navy. */
+:root {
+  --bg: #f4f9fc;
+  --surface: #ffffff;
+  --surface-2: #e8f4f8;
+  --border: #d0e8f2;
+  --text: #11567f;
+  --muted: #5b7d93;
+  --rail: #11567f;
+  --rail-2: #174d6a;
+  --glow: 0.3;
+  --cortex-a: #29b5e8;
+  --cortex-b: #11567f;
+  --custom-a: #8777d9;
+  --custom-b: #5243aa;
+  --shared-a: #ffab00;
+  --shared-b: #ff8b00;
+  --neutral-a: #7a9bb0;
+  --neutral-b: #11567f;
+}
+
+.dark {
+  --bg: #071a26;
+  --surface: #0c2433;
+  --surface-2: #113046;
+  --border: #1e4a66;
+  --text: #eaf6fb;
+  --muted: #8fb3c7;
+  --rail: #061520;
+  --rail-2: #0f2a3a;
+  --glow: 0.5;
+  --cortex-a: #29b5e8;
+  --cortex-b: #1e88c7;
+  --custom-a: #9d90ec;
+  --custom-b: #6554c0;
+  --shared-a: #ffab00;
+  --shared-b: #ff8b00;
+  --neutral-a: #8fb3c7;
+  --neutral-b: #4f7c96;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-cortex: var(--cortex-a);
+  --color-cortex-deep: var(--cortex-b);
+  --color-custom: var(--custom-a);
+  --color-custom-deep: var(--custom-b);
+  --color-shared: var(--shared-a);
+  --color-shared-deep: var(--shared-b);
+  --color-rail: var(--rail);
+  --color-rail-2: var(--rail-2);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html, body { background: var(--bg); color: var(--text); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* Soft Snowflake-blue light behind every page. */
+.backdrop {
+  background:
+    radial-gradient(900px 520px at 10% -12%, color-mix(in oklab, var(--cortex-a) calc(var(--glow) * 32%), transparent), transparent 70%),
+    radial-gradient(760px 460px at 100% 0%, color-mix(in oklab, var(--custom-a) calc(var(--glow) * 20%), transparent), transparent 70%),
+    radial-gradient(700px 400px at 50% 110%, color-mix(in oklab, var(--shared-a) calc(var(--glow) * 12%), transparent), transparent 70%);
+}
+
+@utility tone-cortex { --tone-a: var(--cortex-a); --tone-b: var(--cortex-b); }
+@utility tone-custom { --tone-a: var(--custom-a); --tone-b: var(--custom-b); }
+@utility tone-shared { --tone-a: var(--shared-a); --tone-b: var(--shared-b); }
+@utility tone-neutral { --tone-a: var(--neutral-a); --tone-b: var(--neutral-b); }
+
+@utility tone-gradient { background-image: linear-gradient(135deg, var(--tone-a), var(--tone-b)); }
+@utility tone-text {
+  background-image: linear-gradient(90deg, var(--tone-a), var(--tone-b));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility tone-soft { background: color-mix(in oklab, var(--tone-a) 12%, var(--surface)); }
+@utility tone-border { border-color: color-mix(in oklab, var(--tone-a) 45%, var(--border)); }
+@utility tone-ink { color: color-mix(in oklab, var(--tone-a) 70%, var(--text)); }
+@utility tone-glow { box-shadow: 0 0 0 1px color-mix(in oklab, var(--tone-a) 50%, transparent), 0 12px 40px -12px color-mix(in oklab, var(--tone-a) calc(var(--glow) * 100%), transparent); }
+
+/* React Flow: blend into the page theme. */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: var(--muted);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--surface-2);
+  --xy-controls-button-color: var(--text);
+  --xy-controls-button-border-color: var(--border);
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__controls { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); box-shadow: none; }
+.react-flow__node { cursor: pointer; }
+.react-flow__node-lane { cursor: default; pointer-events: none; }
+.react-flow__handle { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__edge-path { animation: none !important; }
+}

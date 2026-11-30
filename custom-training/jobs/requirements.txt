@@ -1,0 +1,6 @@
+# Installed on top of the Snowflake ML Jobs GPU image by submit_directory. torch is NOT
+# pinned: pinning it would replace the image's CUDA build. These versions accept torch 2.4+.
+transformers==4.57.1
+peft==0.17.1
+bitsandbytes==0.50.2
+accelerate==1.10.1

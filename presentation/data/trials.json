@@ -1,0 +1,451 @@
+{
+  "split": "validation",
+  "dataset": "prepared-30k",
+  "trials": [
+    {
+      "id": "03-score-108",
+      "number": 3,
+      "track": "cortex",
+      "label": "Qwen3 0.6B",
+      "model": "Qwen/Qwen3-0.6B",
+      "method": "LoRA rank 32",
+      "trainSelection": "all",
+      "passes": 1,
+      "steps": 423,
+      "learningRate": 2e-05,
+      "batchSize": 1,
+      "compute": "1 x H200",
+      "minutes": null,
+      "credits": null,
+      "creditType": null,
+      "before": {
+        "exact": 0,
+        "questions": 108,
+        "passage": 0,
+        "passageQuestions": 52,
+        "noPassage": 0,
+        "noPassageQuestions": 56,
+        "validFormat": 38,
+        "keyPassagesFound": 0,
+        "keyPassages": 63,
+        "passagesNotInKey": 97,
+        "notInContract": 46,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 0,
+            "passageQuestions": 25,
+            "noPassage": 0,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 0,
+            "passageQuestions": 17,
+            "noPassage": 0,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 0,
+            "passageQuestions": 10,
+            "noPassage": 0,
+            "noPassageQuestions": 26
+          }
+        }
+      },
+      "after": {
+        "exact": 82,
+        "questions": 108,
+        "passage": 27,
+        "passageQuestions": 52,
+        "noPassage": 55,
+        "noPassageQuestions": 56,
+        "validFormat": 108,
+        "keyPassagesFound": 29,
+        "keyPassages": 63,
+        "passagesNotInKey": 8,
+        "notInContract": 0,
+        "precision": 0.7837837837837838,
+        "recall": 0.4603174603174603,
+        "f1": 0.58,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 20,
+            "passageQuestions": 25,
+            "noPassage": 11,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 7,
+            "passageQuestions": 17,
+            "noPassage": 18,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 0,
+            "passageQuestions": 10,
+            "noPassage": 26,
+            "noPassageQuestions": 26
+          }
+        }
+      }
+    },
+    {
+      "id": "04-qwen3-1.7b",
+      "number": 4,
+      "track": "cortex",
+      "label": "Qwen3 1.7B",
+      "model": "Qwen/Qwen3-1.7B",
+      "method": "LoRA rank 32",
+      "trainSelection": "all",
+      "passes": 1,
+      "steps": 423,
+      "learningRate": 2e-05,
+      "batchSize": 1,
+      "compute": "1 x H200",
+      "minutes": null,
+      "credits": null,
+      "creditType": null,
+      "before": {
+        "exact": 57,
+        "questions": 108,
+        "passage": 11,
+        "passageQuestions": 52,
+        "noPassage": 46,
+        "noPassageQuestions": 56,
+        "validFormat": 106,
+        "keyPassagesFound": 12,
+        "keyPassages": 63,
+        "passagesNotInKey": 89,
+        "notInContract": 15,
+        "precision": 0.1188118811881188,
+        "recall": 0.19047619047619047,
+        "f1": 0.14634146341463414,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 11,
+            "passageQuestions": 25,
+            "noPassage": 9,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 0,
+            "passageQuestions": 17,
+            "noPassage": 17,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 0,
+            "passageQuestions": 10,
+            "noPassage": 20,
+            "noPassageQuestions": 26
+          }
+        }
+      },
+      "after": {
+        "exact": 82,
+        "questions": 108,
+        "passage": 28,
+        "passageQuestions": 52,
+        "noPassage": 54,
+        "noPassageQuestions": 56,
+        "validFormat": 107,
+        "keyPassagesFound": 30,
+        "keyPassages": 63,
+        "passagesNotInKey": 11,
+        "notInContract": 0,
+        "precision": 0.7317073170731707,
+        "recall": 0.47619047619047616,
+        "f1": 0.5769230769230769,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 20,
+            "passageQuestions": 25,
+            "noPassage": 10,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 6,
+            "passageQuestions": 17,
+            "noPassage": 18,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 2,
+            "passageQuestions": 10,
+            "noPassage": 26,
+            "noPassageQuestions": 26
+          }
+        }
+      }
+    },
+    {
+      "id": "05-balanced-data",
+      "number": 5,
+      "track": "cortex",
+      "label": "Qwen3 0.6B, balanced data",
+      "model": "Qwen/Qwen3-0.6B",
+      "method": "LoRA rank 32",
+      "trainSelection": "balanced",
+      "passes": 1,
+      "steps": 374,
+      "learningRate": 2e-05,
+      "batchSize": 1,
+      "compute": "1 x H200",
+      "minutes": null,
+      "credits": null,
+      "creditType": null,
+      "before": {
+        "exact": 0,
+        "questions": 108,
+        "passage": 0,
+        "passageQuestions": 52,
+        "noPassage": 0,
+        "noPassageQuestions": 56,
+        "validFormat": 38,
+        "keyPassagesFound": 0,
+        "keyPassages": 63,
+        "passagesNotInKey": 97,
+        "notInContract": 46,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 0,
+            "passageQuestions": 25,
+            "noPassage": 0,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 0,
+            "passageQuestions": 17,
+            "noPassage": 0,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 0,
+            "passageQuestions": 10,
+            "noPassage": 0,
+            "noPassageQuestions": 26
+          }
+        }
+      },
+      "after": {
+        "exact": 77,
+        "questions": 108,
+        "passage": 30,
+        "passageQuestions": 52,
+        "noPassage": 47,
+        "noPassageQuestions": 56,
+        "validFormat": 108,
+        "keyPassagesFound": 32,
+        "keyPassages": 63,
+        "passagesNotInKey": 22,
+        "notInContract": 2,
+        "precision": 0.5925925925925926,
+        "recall": 0.5079365079365079,
+        "f1": 0.5470085470085471,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 20,
+            "passageQuestions": 25,
+            "noPassage": 9,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 8,
+            "passageQuestions": 17,
+            "noPassage": 17,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 2,
+            "passageQuestions": 10,
+            "noPassage": 21,
+            "noPassageQuestions": 26
+          }
+        }
+      }
+    },
+    {
+      "id": "06-qwen3-8b",
+      "number": 6,
+      "track": "cortex",
+      "label": "Qwen3 8B",
+      "model": "Qwen/Qwen3-8B",
+      "method": "LoRA rank 32",
+      "trainSelection": "all",
+      "passes": 1,
+      "steps": 423,
+      "learningRate": 2e-05,
+      "batchSize": 1,
+      "compute": "1 x H200",
+      "minutes": 27.9,
+      "credits": 2.2,
+      "creditType": "AI credits (estimate)",
+      "before": {
+        "exact": 42,
+        "questions": 108,
+        "passage": 15,
+        "passageQuestions": 52,
+        "noPassage": 27,
+        "noPassageQuestions": 56,
+        "validFormat": 108,
+        "keyPassagesFound": 23,
+        "keyPassages": 63,
+        "passagesNotInKey": 86,
+        "notInContract": 28,
+        "precision": 0.21100917431192662,
+        "recall": 0.36507936507936506,
+        "f1": 0.26744186046511625,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 5,
+            "passageQuestions": 25,
+            "noPassage": 7,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 6,
+            "passageQuestions": 17,
+            "noPassage": 9,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 4,
+            "passageQuestions": 10,
+            "noPassage": 11,
+            "noPassageQuestions": 26
+          }
+        }
+      },
+      "after": {
+        "exact": 84,
+        "questions": 108,
+        "passage": 33,
+        "passageQuestions": 52,
+        "noPassage": 51,
+        "noPassageQuestions": 56,
+        "validFormat": 108,
+        "keyPassagesFound": 35,
+        "keyPassages": 63,
+        "passagesNotInKey": 18,
+        "notInContract": 1,
+        "precision": 0.660377358490566,
+        "recall": 0.5555555555555556,
+        "f1": 0.603448275862069,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 20,
+            "passageQuestions": 25,
+            "noPassage": 10,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 10,
+            "passageQuestions": 17,
+            "noPassage": 18,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 3,
+            "passageQuestions": 10,
+            "noPassage": 23,
+            "noPassageQuestions": 26
+          }
+        }
+      }
+    },
+    {
+      "id": "07-qwen3-4b-qlora",
+      "number": 7,
+      "track": "custom",
+      "label": "Qwen3 4B Instruct, QLoRA",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "method": "QLoRA rank 16, 4-bit base",
+      "trainSelection": "all",
+      "passes": 2,
+      "steps": 106,
+      "learningRate": 0.0002,
+      "batchSize": 8,
+      "compute": "FINE_TUNE_SHOP_GPU (GPU_NV_S, 1 x A10G)",
+      "minutes": 143.5,
+      "credits": 0.93,
+      "creditType": "compute credits (metered)",
+      "before": {
+        "exact": 70,
+        "questions": 108,
+        "passage": 20,
+        "passageQuestions": 52,
+        "noPassage": 50,
+        "noPassageQuestions": 56,
+        "validFormat": 107,
+        "keyPassagesFound": 23,
+        "keyPassages": 63,
+        "passagesNotInKey": 36,
+        "notInContract": 11,
+        "precision": 0.3898305084745763,
+        "recall": 0.36507936507936506,
+        "f1": 0.3770491803278688,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 13,
+            "passageQuestions": 25,
+            "noPassage": 10,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 5,
+            "passageQuestions": 17,
+            "noPassage": 17,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 2,
+            "passageQuestions": 10,
+            "noPassage": 23,
+            "noPassageQuestions": 26
+          }
+        }
+      },
+      "after": {
+        "exact": 86,
+        "questions": 108,
+        "passage": 30,
+        "passageQuestions": 52,
+        "noPassage": 56,
+        "noPassageQuestions": 56,
+        "validFormat": 108,
+        "keyPassagesFound": 34,
+        "keyPassages": 63,
+        "passagesNotInKey": 6,
+        "notInContract": 1,
+        "precision": 0.85,
+        "recall": 0.5396825396825397,
+        "f1": 0.6601941747572816,
+        "byCategory": {
+          "Governing Law": {
+            "passage": 20,
+            "passageQuestions": 25,
+            "noPassage": 11,
+            "noPassageQuestions": 11
+          },
+          "Anti-Assignment": {
+            "passage": 8,
+            "passageQuestions": 17,
+            "noPassage": 19,
+            "noPassageQuestions": 19
+          },
+          "Termination For Convenience": {
+            "passage": 2,
+            "passageQuestions": 10,
+            "noPassage": 26,
+            "noPassageQuestions": 26
+          }
+        }
+      }
+    }
+  ]
+}
